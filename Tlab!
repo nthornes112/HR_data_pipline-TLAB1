@@ -1,1 +1,66 @@
+def clean_heartrate_data(data: list) -> tuple:
+    cleaned_data = []
+    other_data = 0
+    
+    for line in data:
+        value = line.strip()
 
+        if value.isdigit():
+            cleaned_data.append(int(value))
+        else:
+            other_data += 1
+    return cleaned_data, other_data
+
+def average(data: list) -> float:
+    if not data:
+        return 0.0
+    total= 0
+    count = len(data)
+
+    for value in data:
+        total += value
+    return round(total/count, 2) 
+
+
+
+def median(data: list) -> float:
+   sorted_data = sorted(data)
+   n = len(sorted_data)
+   if n % 2 == 1:
+         return float(sorted_data[n // 2])
+   else:
+         mid1 = sorted_data[n // 2 - 1]
+         mid2 = sorted_data[n // 2]
+         return round((mid1 + mid2) / 2, 2)
+
+def range(data: list) -> float:
+    if not data:
+        return 0.0
+    return max(data) - min(data)
+
+
+def run(file: str):
+    all_data = []
+    total_other = 0
+
+    with open(file, 'r') as file:
+       raw_data = file.readlines()
+
+    cleaned_data, other_data = clean_heartrate_data(raw_data)
+    
+    avg= average (cleaned_data)
+    med= median (cleaned_data)
+    hr_range= range (cleaned_data)
+
+    print("cleaned_data: ", cleaned_data)
+    print("other_data: ", other_data)
+    print("average: ", avg)
+    print("median: ", med)
+    print("range: ", hr_range)
+
+if __name__ == "__main__":
+    
+    run ("data/phase0.txt")
+    run ("data/phase1.txt")
+    run ("data/phase2.txt")
+    run ("data/phase3.txt")
